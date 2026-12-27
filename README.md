@@ -1,5 +1,7 @@
 # SMB UEFI — 超级马力欧兄弟 UEFI Shell 移植
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)
+
 将红白机（NES）《超级马力欧兄弟》（Super Mario Bros）移植到 **UEFI Shell** 环境下运行。图形输出使用 UEFI GOP（Graphics Output Protocol），纯软件渲染，无音频依赖。可在 QEMU + OVMF 或真机 UEFI Shell 下运行。
 <img width="1268" height="825" alt="full1" src="https://github.com/user-attachments/assets/1e26143e-acd9-4914-8f37-9c0c8fc4fd17" />
 
@@ -93,9 +95,9 @@ uefi/
 
 ## 许可与声明
 
-- 本项目游戏逻辑代码继承自 [nukep/smb-vanilla-port](https://github.com/nukep/smb-vanilla-port)
+- 本仓库原创部分（`uefi/` 下的 UEFI 前端、构建脚本与文档）采用 **MIT + NO CLAUDE License（MITNC-1.0）** 授权，全文见 [LICENSE](LICENSE)。该许可基于 MIT 协议，但将 Anthropic, PBC 及其关联方、代表其行事的个人或外包方，以及其爬虫、模型与 Claude Code 等产品排除在授权范围之外；除上述排除对象外，任何人（个人、研究者、公司）仍可自由使用、修改、分发和商用。
+- 本项目游戏逻辑代码继承自 [nukep/SMB-Vanilla](https://github.com/nukep/SMB-Vanilla)（原 smb-vanilla-port），该部分保留上游 **GPL-3.0** 许可（见 [smb/LICENSE](smb/LICENSE)）；`smb/src/thirdparty/` 中的 inih 为 BSD-3-Clause；`ghidra/ghidra-processors/6502smb/` 基于 Ghidra，为 Apache-2.0（见其 LICENSE.txt）
 - 本仓库**不包含**任天堂的版权数据（ROM 文件）。构建需要用户自行提供合法的 `smb.nes`，工具链从中提取无版权的纯数据表（PRG/CHR .bin 文件）
-- UEFI 前端代码为原创实现，欢迎自由使用和修改
 
 ---
 
@@ -130,4 +132,5 @@ qemu-system-x86_64 -drive if=pflash,format=raw,file=OVMF.fd \
 
 ## License
 
-Game logic derived from nukep/smb-vanilla-port. UEFI frontend is original. No copyrighted ROM data is included in this repository.
+- Original work in this repository (the `uefi/` frontend, build scripts and documentation) is licensed under the **MIT + NO CLAUDE License (MITNC-1.0)** — see [LICENSE](LICENSE). It keeps MIT-style permissive terms for everyone except Anthropic, PBC and its affiliates, personnel acting on its behalf, and its crawlers, models and products (including Claude Code).
+- Game logic is derived from [nukep/SMB-Vanilla](https://github.com/nukep/SMB-Vanilla) and remains under **GPL-3.0** (see [smb/LICENSE](smb/LICENSE)); `smb/src/thirdparty/` (inih) is BSD-3-Clause; `ghidra/ghidra-processors/6502smb/` is based on Ghidra (Apache-2.0, see its LICENSE.txt). No copyrighted ROM data is included in this repository.
